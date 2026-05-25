@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skip's Home Cleaning Service | Penrith NSW</title>
+  <meta name="description" content="5-star home cleaning in Penrith NSW. Reliable, affordable, detail-oriented. Book Skip today for a spotless home." />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue: #2563eb;
+      --blue-light: #3b82f6;
+      --sky: #e0f2fe;
+      --white: #ffffff;
+      --light: #f8fafc;
+      --text: #1e293b;
+      --muted: #64748b;
+      --green: #16a34a;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Poppins', sans-serif; background: var(--white); color: var(--text); overflow-x: hidden; }
+
+    nav { position: fixed; top: 0; width: 100%; z-index: 100; background: rgba(255,255,255,0.96); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(37,99,235,0.1); padding: 0 5%; box-shadow: 0 1px 10px rgba(0,0,0,0.06); }
+    .nav-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .nav-logo { font-size: 1.2rem; font-weight: 700; color: var(--blue); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: var(--text); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: color 0.3s; }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-cta { background: var(--blue); color: white; padding: 0.55rem 1.4rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; text-decoration: none; transition: background 0.3s; }
+    .nav-cta:hover { background: var(--blue-light); }
+
+    .hero { min-height: 100vh; background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 50%, #eff6ff 100%); display: flex; align-items: center; padding: 100px 5% 60px; }
+    .hero-inner { max-width: 1200px; margin: 0 auto; width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(37,99,235,0.1); border: 1px solid rgba(37,99,235,0.2); color: var(--blue); font-size: 0.8rem; padding: 0.4rem 1rem; border-radius: 20px; margin-bottom: 1.5rem; font-weight: 600; }
+    .hero h1 { font-size: clamp(2.5rem, 5vw, 3.8rem); color: var(--text); line-height: 1.15; margin-bottom: 1.5rem; font-weight: 700; }
+    .hero h1 span { color: var(--blue); }
+    .hero p { font-size: 1.05rem; color: var(--muted); line-height: 1.8; margin-bottom: 2.5rem; font-weight: 300; }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary { background: var(--blue); color: white; padding: 0.9rem 2.2rem; font-size: 0.9rem; font-weight: 600; text-decoration: none; border-radius: 8px; transition: all 0.3s; }
+    .btn-primary:hover { background: var(--blue-light); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(37,99,235,0.3); }
+    .btn-outline { border: 2px solid var(--blue); color: var(--blue); padding: 0.9rem 2.2rem; font-size: 0.9rem; font-weight: 600; text-decoration: none; border-radius: 8px; transition: all 0.3s; }
+    .btn-outline:hover { background: rgba(37,99,235,0.06); }
+    .hero-visual { background: white; border-radius: 20px; padding: 2.5rem; box-shadow: 0 20px 60px rgba(37,99,235,0.12); }
+    .hero-visual-title { font-size: 1rem; font-weight: 600; color: var(--text); margin-bottom: 1.5rem; }
+    .checklist { display: flex; flex-direction: column; gap: 1rem; }
+    .check-item { display: flex; align-items: center; gap: 1rem; padding: 0.9rem 1.2rem; background: var(--light); border-radius: 8px; }
+    .check-icon { width: 28px; height: 28px; background: var(--blue); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; flex-shrink: 0; }
+    .check-text { font-size: 0.9rem; font-weight: 500; color: var(--text); }
+    .hero-rating-box { margin-top: 1.5rem; background: var(--sky); border-radius: 10px; padding: 1rem 1.5rem; display: flex; align-items: center; gap: 1rem; }
+    .rating-stars { color: #f59e0b; font-size: 1.1rem; }
+    .rating-info { font-size: 0.85rem; color: var(--text); }
+    .rating-info strong { color: var(--blue); }
+
+    .section { padding: 90px 5%; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-label { font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--blue); margin-bottom: 0.8rem; font-weight: 600; }
+    .section-title { font-size: clamp(1.8rem, 3.5vw, 2.6rem); color: var(--text); margin-bottom: 1.2rem; font-weight: 700; }
+    .section-sub { color: var(--muted); font-size: 1rem; line-height: 1.7; max-width: 520px; }
+
+    .services-bg { background: var(--light); }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .service-card { background: white; border-radius: 12px; padding: 2.2rem; box-shadow: 0 2px 15px rgba(0,0,0,0.05); border-top: 4px solid var(--blue); transition: transform 0.3s; }
+    .service-card:hover { transform: translateY(-4px); }
+    .service-icon { font-size: 2.2rem; margin-bottom: 1rem; }
+    .service-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--text); margin-bottom: 0.7rem; }
+    .service-card p { color: var(--muted); font-size: 0.88rem; line-height: 1.6; }
+
+    .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .why-points { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; }
+    .why-point { display: flex; gap: 1.2rem; align-items: flex-start; }
+    .why-num { width: 40px; height: 40px; background: var(--sky); color: var(--blue); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1rem; flex-shrink: 0; }
+    .why-point-text h4 { font-size: 0.95rem; font-weight: 700; color: var(--text); margin-bottom: 0.3rem; }
+    .why-point-text p { font-size: 0.85rem; color: var(--muted); line-height: 1.5; }
+    .why-visual { background: linear-gradient(135deg, var(--blue) 0%, #1d4ed8 100%); border-radius: 20px; padding: 3rem; color: white; }
+    .why-visual h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 2rem; }
+    .why-stat-list { display: flex; flex-direction: column; gap: 1.2rem; }
+    .why-stat { display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: rgba(255,255,255,0.1); border-radius: 8px; }
+    .why-stat-label { font-size: 0.9rem; color: rgba(255,255,255,0.8); }
+    .why-stat-val { font-size: 1.3rem; font-weight: 700; color: white; }
+
+    .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .review-card { background: var(--light); border-radius: 12px; padding: 2rem; border-left: 4px solid var(--blue); }
+    .stars { color: #f59e0b; font-size: 1rem; margin-bottom: 1rem; }
+    .review-text { color: var(--text); font-size: 0.92rem; line-height: 1.7; font-style: italic; margin-bottom: 1.2rem; }
+    .reviewer { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+
+    .cta-section { background: var(--blue); padding: 80px 5%; text-align: center; }
+    .cta-section h2 { font-size: clamp(2rem, 4vw, 3rem); color: white; font-weight: 700; margin-bottom: 1rem; }
+    .cta-section p { color: rgba(255,255,255,0.8); font-size: 1.05rem; line-height: 1.7; margin-bottom: 2.5rem; max-width: 550px; margin-left: auto; margin-right: auto; }
+    .btn-white { background: white; color: var(--blue); padding: 1rem 2.5rem; font-size: 0.95rem; font-weight: 700; text-decoration: none; border-radius: 8px; transition: all 0.3s; display: inline-block; }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.2); }
+    .contact-details { display: flex; gap: 2rem; justify-content: center; flex-wrap: wrap; margin-top: 2rem; color: rgba(255,255,255,0.8); font-size: 0.9rem; }
+
+    footer { background: var(--text); padding: 2.5rem 5%; text-align: center; }
+    footer p { color: rgba(255,255,255,0.35); font-size: 0.85rem; }
+    .footer-logo { font-size: 1.2rem; font-weight: 700; color: var(--blue-light); margin-bottom: 0.8rem; }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hero-inner { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">🧹 Skip's Cleaning</div>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why">Why Skip</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Book Now</a></li>
+    </ul>
+    <a href="tel:+61468499738" class="nav-cta">Get a Quote</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">⭐ 5.0 Stars · Penrith NSW · Owner-Operated</div>
+      <h1>A <span>Spotlessly Clean</span> Home, Guaranteed</h1>
+      <p>Skip arrives on time, works with precision, and leaves your home looking and feeling brand new. Trusted by Penrith families for reliable, affordable cleaning.</p>
+      <div class="hero-btns">
+        <a href="tel:+61468499738" class="btn-primary">📞 Get a Free Quote</a>
+        <a href="#services" class="btn-outline">Our Services</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-visual-title">✅ What's Included in Every Clean</div>
+      <div class="checklist">
+        <div class="check-item"><div class="check-icon">✓</div><div class="check-text">All rooms vacuumed & mopped</div></div>
+        <div class="check-item"><div class="check-icon">✓</div><div class="check-text">Kitchen surfaces & appliances</div></div>
+        <div class="check-item"><div class="check-icon">✓</div><div class="check-text">Bathrooms scrubbed & sanitised</div></div>
+        <div class="check-item"><div class="check-icon">✓</div><div class="check-text">Dusting throughout</div></div>
+        <div class="check-item"><div class="check-icon">✓</div><div class="check-text">Bins emptied & replaced</div></div>
+      </div>
+      <div class="hero-rating-box">
+        <div class="rating-stars">★★★★★</div>
+        <div class="rating-info"><strong>5.0/5</strong> · 11 Google Reviews · 100% Satisfied</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section services-bg" id="services">
+  <div class="section-inner">
+    <div class="section-label">What We Offer</div>
+    <h2 class="section-title">Cleaning Services</h2>
+    <p class="section-sub">Flexible cleaning solutions for every home and budget. All services performed by Skip personally.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🏠</div>
+        <h3>Regular Home Cleaning</h3>
+        <p>Weekly, fortnightly or monthly cleans to keep your home consistently fresh. Flexible scheduling to suit your routine.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">✨</div>
+        <h3>Deep Clean</h3>
+        <p>A thorough top-to-bottom clean for homes that need extra attention. Perfect for spring cleans or before moving in.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📦</div>
+        <h3>End of Lease Clean</h3>
+        <p>Bond-back quality cleaning to help you get your full deposit returned. We know what property managers look for.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🌿</div>
+        <h3>Lawn Mowing & Garden</h3>
+        <p>Lawn mowing, edging and basic garden maintenance. Keep your outdoor spaces neat and tidy year-round.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="why">
+  <div class="section-inner">
+    <div class="why-grid">
+      <div>
+        <div class="section-label">Why Choose Skip</div>
+        <h2 class="section-title">Personal Service You Can Count On</h2>
+        <p class="section-sub">Skip is owner-operated — meaning you always get the same dedicated person who knows your home.</p>
+        <div class="why-points">
+          <div class="why-point">
+            <div class="why-num">1</div>
+            <div class="why-point-text">
+              <h4>Always On Time</h4>
+              <p>Skip respects your schedule. He arrives when he says he will, every single time.</p>
+            </div>
+          </div>
+          <div class="why-point">
+            <div class="why-num">2</div>
+            <div class="why-point-text">
+              <h4>Attention to Detail</h4>
+              <p>Mentioned in 5 out of 5 reviews. Skip notices the things others miss.</p>
+            </div>
+          </div>
+          <div class="why-point">
+            <div class="why-num">3</div>
+            <div class="why-point-text">
+              <h4>Friendly & Professional</h4>
+              <p>Customers love Skip's warm, professional manner. He treats your home like his own.</p>
+            </div>
+          </div>
+          <div class="why-point">
+            <div class="why-num">4</div>
+            <div class="why-point-text">
+              <h4>Great Value</h4>
+              <p>Premium quality at prices that make sense. No hidden fees, honest quotes upfront.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="why-visual">
+        <h3>By the Numbers</h3>
+        <div class="why-stat-list">
+          <div class="why-stat"><span class="why-stat-label">Google Rating</span><span class="why-stat-val">5.0 ★</span></div>
+          <div class="why-stat"><span class="why-stat-label">Reviews</span><span class="why-stat-val">11</span></div>
+          <div class="why-stat"><span class="why-stat-label">On-Time Rate</span><span class="why-stat-val">100%</span></div>
+          <div class="why-stat"><span class="why-stat-label">Satisfaction</span><span class="why-stat-val">100%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="reviews">
+  <div class="section-inner">
+    <div class="section-label">Customer Reviews</div>
+    <h2 class="section-title">What Clients Say</h2>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Skip was awesome — he arrived on time, did a great job at a great price. My house has never looked so clean!"</p>
+        <div class="reviewer">— Google Review</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Incredible attention to detail. Skip cleaned areas I didn't even think to mention. Highly recommend to anyone in Penrith."</p>
+        <div class="reviewer">— Google Review</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Friendly, professional and thorough. Skip has become our regular cleaner and we couldn't be happier with the results."</p>
+        <div class="reviewer">— Google Review</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" id="contact">
+  <h2>Book Your Clean Today</h2>
+  <p>Get a free, no-obligation quote from Skip. Servicing Penrith, Londonderry and surrounding suburbs.</p>
+  <a href="tel:+61468499738" class="btn-white">📞 +61 468 499 738</a>
+  <div class="contact-details">
+    <span>📍 Serving Penrith & surrounds</span>
+    <span>🕐 Tue–Sat: 7am – 6pm</span>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">🧹 Skip's Home Cleaning Service</div>
+  <p>© 2025 Skip's Home Cleaning Service · Penrith NSW · All rights reserved</p>
+</footer>
+
+</body>
+</html>
